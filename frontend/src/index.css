@@ -548,6 +548,67 @@
   background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 60%, #f0f9ff 100%) !important;
 }
 
+/* Hero - Hide the dark canvas background and show light version */
+[data-theme="light"] #home canvas {
+  opacity: 0 !important;
+}
+
+/* Hero - Replace with a light-friendly background */
+[data-theme="light"] #home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 60%, #f0f9ff 100%);
+  z-index: 0;
+}
+
+/* Hero - header should adapt to light theme */
+[data-theme="light"] header {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+[data-theme="light"] header.bg-transparent {
+  background: transparent !important;
+}
+
+/* Hero orbit rings and elements */
+[data-theme="light"] .orbit-ring {
+  border-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+[data-theme="light"] .float-badge {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 212, 255, 0.4) !important;
+  color: #0f172a !important;
+}
+
+/* Hero section - social icons */
+[data-theme="light"] .social-icon {
+  color: #475569 !important;
+  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="light"] .social-icon:hover {
+  color: #00d4ff !important;
+  background: rgba(0, 212, 255, 0.1) !important;
+  border-color: rgba(0, 212, 255, 0.5) !important;
+}
+
+/* Hero section gradient text in light mode */
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #0ea5e9, #1a6bff, #7c3aed) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Hero section - glow text should be more subtle in light mode */
+[data-theme="light"] .glow-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3), 0 0 20px rgba(0, 212, 255, 0.15) !important;
+}
+
 /* Cards */
 [data-theme="light"] .glass-card {
   background: rgba(255,255,255,0.85) !important;
@@ -604,6 +665,30 @@
 [data-theme="light"] input::placeholder,
 [data-theme="light"] textarea::placeholder {
   color: #94a3b8 !important;
+}
+
+/* Buttons in light mode */
+[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(26, 107, 255, 0.15)) !important;
+  border-color: rgba(0, 212, 255, 0.6) !important;
+  color: #0ea5e9 !important;
+}
+
+[data-theme="light"] .btn-primary:hover {
+  background: linear-gradient(135deg, #00d4ff, #1a6bff) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .btn-secondary {
+  background: transparent !important;
+  border-color: rgba(0, 212, 255, 0.4) !important;
+  color: #475569 !important;
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  border-color: rgba(0, 212, 255, 0.7) !important;
+  color: #00d4ff !important;
+  background: rgba(0, 212, 255, 0.05) !important;
 }
 
 /* Timeline */

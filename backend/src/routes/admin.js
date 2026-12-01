@@ -29,7 +29,6 @@ const upload = multer({
 // All routes require admin JWT
 router.use(auth);
 
-// ── GET /api/admin/stats ──────────────────────────────────────
 router.get('/stats', async (req, res) => {
   try {
     const [[{ projects }]] = await db.query('SELECT COUNT(*) as projects FROM projects');

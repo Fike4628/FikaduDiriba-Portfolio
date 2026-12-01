@@ -1,7 +1,7 @@
-const express   = require('express');
-const router    = express.Router();
+const express = require('express');
+const router  = express.Router();
 const { body, validationResult } = require('express-validator');
-const db        = require('../db');
+const db = require('../db');
 
 const validators = [
   body('name').trim().notEmpty().withMessage('Name is required').isLength({ max: 100 }),
@@ -10,7 +10,6 @@ const validators = [
   body('message').trim().notEmpty().withMessage('Message is required').isLength({ max: 2000 }),
 ];
 
-// POST /api/contact
 router.post('/', validators, async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -20,26 +19,35 @@ router.post('/', validators, async (req, res) => {
   const { name, email, subject, message } = req.body;
 
   try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS contacts (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(200) NOT NULL,
+        subject VARCHAR(200) NOT NULL,
+        message TEXT NOT NULL,
+        read_at TIMESTAMP NULL DEFAULT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
     await db.query(
       'INSERT INTO contacts (name, email, subject, message) VALUES (?, ?, ?, ?)',
       [name, email, subject, message]
     );
-    res.json({ success: true, message: 'Message received! I will get back to you soon.' });
   } catch (err) {
-    console.error(err);
-    // DB unavailable — still acknowledge the message
-    res.json({ success: true, message: 'Message received! I will get back to you soon.' });
+    console.warn('⚠️  Contact save failed (DB unavailable):', err.message);
+    // Still return success to the user
   }
+
+  return res.json({ success: true, message: 'Message received! I will get back to you soon.' });
 });
 
-// GET /api/contact  (admin – list all messages)
 router.get('/', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM contacts ORDER BY created_at DESC');
-    res.json({ success: true, data: rows });
+    return res.json({ success: true, data: rows });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: 'Server error' });
+    return res.json({ success: true, data: [] });
   }
 });
 

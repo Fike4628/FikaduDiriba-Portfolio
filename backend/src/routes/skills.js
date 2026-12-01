@@ -20,14 +20,13 @@ const STATIC_SKILLS = [
   { id:15, name:'C++',          category:'other',     proficiency:65, color:'#00599C' },
 ];
 
-// GET /api/skills
 router.get('/', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM skills ORDER BY category, proficiency DESC');
-    res.json({ success: true, data: rows });
+    return res.json({ success:true, data: rows });
   } catch (err) {
-    console.error('DB error, using static skills:', err.message);
-    res.json({ success: true, data: STATIC_SKILLS });
+    console.warn('⚠️  skills fallback:', err.message);
+    return res.json({ success:true, data: STATIC_SKILLS });
   }
 });
 

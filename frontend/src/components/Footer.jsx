@@ -72,7 +72,7 @@ export default function Footer() {
                 FD
               </div>
               <span className="font-bold text-white text-lg">
-                Fikadu <span className="text-[#00d4ff]">Diriba</span>
+                Fiqadu <span className="text-[#00d4ff]">Diriba</span>
               </span>
             </div>
             <p className="text-[#94a3b8] text-sm leading-relaxed">

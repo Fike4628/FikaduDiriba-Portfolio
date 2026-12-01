@@ -68,7 +68,7 @@ export default function About() {
           {/* Left */}
           <div ref={leftRef} className="reveal space-y-6">
             <p className="text-[#94a3b8] text-base leading-relaxed">
-              I'm <span className="text-white font-semibold">Fikadu Diriba</span>, a 3th year Software Engineering
+              I'm <span className="text-white font-semibold">Fikadu Diriba</span>, a 4th year Software Engineering
               student at Haramaya University. I'm passionate about building modern web applications, learning
               new technologies, and solving real-world problems through code.
             </p>

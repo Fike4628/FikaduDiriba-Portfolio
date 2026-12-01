@@ -64,6 +64,12 @@ export default function HeroBackground() {
 
     // ── Draw ─────────────────────────────────────────────────
     const draw = () => {
+      // Guard: skip frame if canvas has no size yet
+      if (!W || !H || W === 0 || H === 0) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+
       t += 1;
       ctx.clearRect(0, 0, W, H);
 
@@ -107,8 +113,8 @@ export default function HeroBackground() {
         if (s.x > 1) s.x = 0;
 
         const alpha = 0.35 + Math.sin(s.twinkle) * 0.35;
-        const mx    = (mouse.current.x / W - 0.5) * 0.003;
-        const my    = (mouse.current.y / H - 0.5) * 0.003;
+        const mx    = W > 0 ? (mouse.current.x / W - 0.5) * 0.003 : 0;
+        const my    = H > 0 ? (mouse.current.y / H - 0.5) * 0.003 : 0;
 
         ctx.beginPath();
         ctx.arc((s.x + mx) * W, (s.y + my) * H, s.r, 0, Math.PI * 2);
@@ -134,8 +140,8 @@ export default function HeroBackground() {
 
       // ── Neural nodes & connections ─────────────────────────
       nodes.forEach(n => {
-        n.x += n.vx + (mouse.current.x / W - n.x) * 0.00008;
-        n.y += n.vy + (mouse.current.y / H - n.y) * 0.00008;
+        n.x += n.vx + (W > 0 ? (mouse.current.x / W - n.x) * 0.00008 : 0);
+        n.y += n.vy + (H > 0 ? (mouse.current.y / H - n.y) * 0.00008 : 0);
         n.phase += 0.012;
         if (n.x < 0 || n.x > 1) n.vx *= -1;
         if (n.y < 0 || n.y > 1) n.vy *= -1;
@@ -162,29 +168,32 @@ export default function HeroBackground() {
 
       // Node dots with glow pulse
       nodes.forEach(n => {
-        const pulse = 0.5 + Math.sin(n.phase) * 0.5;
-        const glow  = ctx.createRadialGradient(
-          n.x * W, n.y * H, 0,
-          n.x * W, n.y * H, n.r * 8
-        );
+        const pulse  = 0.5 + Math.sin(n.phase) * 0.5;
+        const nx     = n.x * W;
+        const ny     = n.y * H;
+        const radius = Math.max(n.r * 8, 0.1); // never zero
+
+        const glow = ctx.createRadialGradient(nx, ny, 0, nx, ny, radius);
         glow.addColorStop(0,   `rgba(0,212,255,${0.6 * pulse})`);
         glow.addColorStop(0.4, `rgba(0,150,255,${0.15 * pulse})`);
         glow.addColorStop(1,   'rgba(0,0,0,0)');
         ctx.beginPath();
-        ctx.arc(n.x * W, n.y * H, n.r * 8, 0, Math.PI * 2);
+        ctx.arc(nx, ny, radius, 0, Math.PI * 2);
         ctx.fillStyle = glow;
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(n.x * W, n.y * H, n.r, 0, Math.PI * 2);
+        ctx.arc(nx, ny, Math.max(n.r, 0.1), 0, Math.PI * 2);
         ctx.fillStyle = `rgba(0,212,255,${0.7 + 0.3 * pulse})`;
         ctx.fill();
       });
 
       // ── Vignette ──────────────────────────────────────────
-      const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.85);
-      vig.addColorStop(0,   'rgba(0,0,0,0)');
-      vig.addColorStop(1,   'rgba(0,0,0,0.55)');
+      const vigR1 = Math.max(H * 0.2, 0.1);
+      const vigR2 = Math.max(H * 0.85, 0.1);
+      const vig = ctx.createRadialGradient(W / 2, H / 2, vigR1, W / 2, H / 2, vigR2);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.55)');
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
 
