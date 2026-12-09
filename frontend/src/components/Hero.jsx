@@ -13,7 +13,7 @@ const ROLES = [
 
 const SOCIALS = [
   { label: 'GitHub',   href: 'https://github.com/Fike4628/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fiqadu-d-8a76a0418' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/https://www.linkedin.com/in/fike4628' },
   { label: 'X',        href: 'https://x.com/fike4628' },
   { label: 'YouTube',  href: 'https://www.youtube.com/@Fiike4628' },
 ];

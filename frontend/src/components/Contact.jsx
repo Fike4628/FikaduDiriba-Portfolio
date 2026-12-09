@@ -6,7 +6,7 @@ const CONTACT_INFO = [
   { label: 'Email',    value: 'fiqadudiriba418@gmail.com',          href: 'mailto:fiqadudiriba418@gmail.com',          type: 'email'    },
   { label: 'Location', value: 'Asela, Ethiopia',                  href: 'https://maps.google.com/?q=Asela,Ethiopia', type: 'location' },
   { label: 'GitHub',   value: 'github.com/Fike4628',                         href: 'https://github.com/Fike4628/',                                        type: 'github'   },
-  { label: 'LinkedIn', value: 'linkedin.com/in/fiqadu-d-8a76a0418',          href: 'https://www.linkedin.com/in/fiqadu-d-8a76a0418',                      type: 'linkedin' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/fike4628',          href: 'https://www.linkedin.com/in/https://www.linkedin.com/in/fike4628',                      type: 'linkedin' },
 ];
 
 function ContactIcon({ type }) {

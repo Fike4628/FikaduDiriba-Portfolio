@@ -10,7 +10,7 @@ const QUICK_LINKS = [
 
 const SOCIALS = [
   { label: 'GitHub',   href: 'https://github.com/Fike4628/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fiqadu-d-8a76a0418' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/https://www.linkedin.com/in/fike4628' },
   { label: 'X',        href: 'https://x.com/fike4628' },
   { label: 'Bluesky',  href: 'https://bsky.app/profile/fikadu.bsky.social' },
   { label: 'Reddit',   href: 'https://reddit.com/u/fikadu_diriba' },
